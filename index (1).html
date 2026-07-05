@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenith Roofing – Insurance Roof Inspection Report</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #e8e8e8; }
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  [contenteditable] { border: none !important; background: transparent !important; }
+  .page { box-shadow: none; margin: 0 !important; }
+  .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sec-title { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .col-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .photo-box { border: 1px solid #ccc !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .section-block { page-break-inside: avoid; }
+  .photos-page { page-break-before: always; }
+}
+.no-print { background: #1a2a4a; padding: 10px; text-align: center; position: sticky; top: 0; z-index: 100; }
+.btn-print { display: inline-block; margin: 0 6px; padding: 8px 24px; border-radius: 5px; font-size: 12px; font-weight: 700; cursor: pointer; border: none; background: #ff8c00; color: #fff; }
+.btn-print:hover { background: #e07800; }
+
+/* Sticky header that repeats on every print page */
+.page { width: 210mm; background: #fff; margin: 0 auto 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.2); }
+
+.header { background: #1a2a4a; display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; gap: 10px; }
+.header-left { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 150px; }
+.logo-box { width: 78px; height: 58px; background: #fff; border: 2px solid #ccc; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #7090cc; text-align: center; cursor: pointer; position: relative; overflow: hidden; }
+.logo-box img { width: 100%; height: 100%; object-fit: contain; position: absolute; top:0; left:0; }
+.co-name { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: 1px; }
+.co-sub { color: #ff8c00; font-size: 7px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.header-center { flex: 1; text-align: center; }
+.rpt-title { color: #ff8c00; font-size: 12px; font-weight: 700; text-transform: uppercase; line-height: 1.4; }
+.header-right { text-align: right; min-width: 175px; }
+.header-right p { color: #ccd6f6; font-size: 8px; line-height: 1.8; }
+
+.body-content { padding: 0 0 8px; }
+.sec { padding: 0 16px 8px; }
+.sec-title { background: #1a2a4a; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; margin: 10px 16px 8px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+.field { display: flex; flex-direction: column; gap: 2px; }
+.field label { font-size: 10px; font-weight: 700; color: #888; text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* Editable single-line "input" replacement — real text, selectable & copyable */
+.field-input {
+  border: none;
+  border-bottom: 1.5px solid #ccc;
+  font-size: 13px;
+  padding: 4px 0;
+  color: #1a2a4a;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  min-height: 20px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.field-input:focus { border-bottom-color: #ff8c00; }
+.field-input:empty:before { content: attr(data-placeholder); color: #999; }
+
+/* Editable multi-line "textarea" replacement — real text, selectable & copyable */
+textarea.box, .box {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 13px;
+  padding: 7px 9px;
+  color: #1a2a4a;
+  background: #fafafa;
+  resize: vertical;
+  outline: none;
+  font-family: Arial, sans-serif;
+  min-height: 70px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.box:focus { border-color: #ff8c00; background: #fff; }
+.box:empty:before { content: attr(data-placeholder); color: #999; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px; }
+.col-head { color: #fff; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 10px; margin-bottom: 4px; background: #1a2a4a; }
+.photos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 10px 16px 14px; }
+.photo-box { aspect-ratio: 4/3; border: 1.5px dashed #ccc; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; color: #bbb; cursor: pointer; overflow: hidden; position: relative; background: #f9f9f9; }
+.photo-box img { width: 100%; height: 100%; object-fit: cover; position: absolute; top:0; left:0; }
+.photo-icon { font-size: 26px; color: #ddd; margin-bottom: 4px; }
+.section-block { page-break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<!-- MAIN REPORT PAGE -->
+<div class="page">
+  <div class="header" id="mainHeader">
+    <div class="header-left">
+      <div class="logo-box" onclick="document.getElementById('logoInput').click()" title="Click to upload logo">
+        <span id="logoText" style="display:none;">Upload logo</span>
+        <img id="logoImg" src="data:image/png;base64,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" style="display:block;" />
+      </div>
+      <input type="file" id="logoInput" accept="image/*" style="display:none;" onchange="loadLogo(event)" />
+      <div class="co-name">ZENITH ROOFING</div>
+      <div class="co-sub">Roof Restoration and Replacements</div>
+    </div>
+    <div class="header-center">
+      <div class="rpt-title">Insurance Roof<br>Inspection Report</div>
+    </div>
+    <div class="header-right">
+      <p><strong style="color:#fff;">ABN:</strong> 26 671 651 915</p>
+      <p><strong style="color:#fff;">Email:</strong> info@zenithroofingsydney.com.au</p>
+      <p><strong style="color:#fff;">Phone:</strong> (02) 7256 4796</p>
+    </div>
+  </div>
+
+  <div class="body-content">
+
+    <div class="section-block">
+      <div class="sec-title">Property and Inspection Details</div>
+      <div class="sec">
+        <div class="fields">
+          <div class="field"><label>Client Name</label><div class="field-input" contenteditable="true" data-placeholder="Full name"></div></div>
+          <div class="field"><label>Work Order #</label><div class="field-input" contenteditable="true" data-placeholder="WO-000000"></div></div>
+          <div class="field"><label>Address</label><div class="field-input" contenteditable="true" data-placeholder="Street address"></div></div>
+          <div class="field"><label>Roof Type</label><div class="field-input" contenteditable="true" data-placeholder="e.g. Colorbond, Tile, Metal"></div></div>
+          <div class="field"><label>Date of Inspection</label><div class="field-input" contenteditable="true" data-placeholder="DD / MM / YYYY"></div></div>
+          <div class="field"><label>Roof Age</label><div class="field-input" contenteditable="true" data-placeholder="e.g. 15 years"></div></div>
+          <div class="field"><label>Inspector Assigned</label><div class="field-input" contenteditable="true" data-placeholder="Inspector name"></div></div>
+          <div class="field"><label>Roof Pitch</label><div class="field-input" contenteditable="true" data-placeholder="e.g. 15°, Low / Medium / Steep"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="sec-title">Reported Issue Overview</div>
+      <div class="sec"><div class="box" contenteditable="true" data-placeholder="Describe the reported issues as communicated by the client..."></div></div>
+    </div>
+
+    <div class="section-block">
+      <div class="sec-title">Observed &amp; Reported Internal Damage</div>
+      <div class="sec"><div class="box" contenteditable="true" data-placeholder="Document any internal damage observed or reported..."></div></div>
+    </div>
+
+    <div class="section-block">
+      <div class="sec-title">Roofing Condition Assessment – Pitch and Structural Observations</div>
+      <div class="sec"><div class="box" contenteditable="true" data-placeholder="Describe overall roofing condition, pitch integrity, structural soundness, flashing, gutters, ridge capping, valleys..."></div></div>
+    </div>
+
+    <div class="section-block">
+      <div class="sec-title">Damage Attribution – Maintenance vs Storm Impact</div>
+      <div class="two-col">
+        <div>
+          <div class="col-head">Maintenance Related Issues</div>
+          <div class="box" contenteditable="true" data-placeholder="List maintenance-related issues observed..."></div>
+        </div>
+        <div>
+          <div class="col-head">Storm Damage</div>
+          <div class="box" contenteditable="true" data-placeholder="List storm-related damage observed..."></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="sec-title">Recommendations</div>
+      <div class="sec"><div class="box" contenteditable="true" data-placeholder="List recommended repairs, replacements, or further investigations..."></div></div>
+    </div>
+
+    <div class="section-block" style="padding-bottom:14px;">
+      <div class="sec-title">Make Safe Completed</div>
+      <div class="sec"><div class="box" contenteditable="true" data-placeholder="Describe make safe works completed on site..."></div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PAGE 2: First 6 Photos -->
+<div class="page photos-page">
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-box" style="border-color:#ccc; background:#fff;">
+        <img id="logoImg2" src="data:image/png;base64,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" style="display:block;" />
+        <span id="logoText2" style="color:#4a6aaa; font-size:8px; display:none;">Logo</span>
+      </div>
+      <div class="co-name">ZENITH ROOFING</div>
+      <div class="co-sub">Roof Restoration and Replacements</div>
+    </div>
+    <div class="header-center">
+      <div class="rpt-title">Inspection Photos</div>
+    </div>
+    <div class="header-right">
+      <p><strong style="color:#fff;">ABN:</strong> 26 671 651 915</p>
+      <p><strong style="color:#fff;">Email:</strong> info@zenithroofingsydney.com.au</p>
+      <p><strong style="color:#fff;">Phone:</strong> (02) 7256 4796</p>
+    </div>
+  </div>
+  <div class="photos-grid" id="photosGrid1"></div>
+</div>
+
+<!-- PAGE 3: Remaining 4 Photos -->
+<div class="page photos-page">
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-box" style="border-color:#ccc; background:#fff;">
+        <img id="logoImg3" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPMAAADPCAMAAAAXkBfbAAAAt1BMVEX///8lQI/6nABPYJ4fPI0aOYz6ngBxfq/6mwD6+/0AJ4UAL4jHzN76ohv6oRX6mQD+6tS4vtb+9Of+6NAVNov/+/X7t2L6qjT93rv+7dz7vXD906f927T8z5oRNIr//Pj7wnv8x4f7slD6qj392bD95McALIf8zJT6pSX7tFj7t2A6UJdDV5pRY6BufK1aaqRhcKf7rkX8w4AvSJODjrgAIYQAEYDT1uXq7fSQmr+Gkbp5hrP8wHU/OvCDAAALPklEQVR4nO2dC5ObOBLHWWVH0WwWicXB5uXgB6yxN8kG525v79bf/3NdSy0BnnFiTwbbYOtflRoGRKt/ejRSa6riOFZW39Xjl7c91ed/zsb874d+6sPXx7Mx//JTL/Xwx9mQ+8p8TuSeMp8VuZ/M50XuJfOZkfvIfG7kHjKfHbl/zOdH7h3zBZD7xnwJ5J4xXwS5X8yXQe4V84WQ+8T88PEixH1ivhhyf5gfPl5mYPeI+XK93BvmSyL3hPmiyP1gvixyL5gvjNwH5ksjO49/vTunfu4hsvP46zn1n09Hob+D/PcF26E7/fdD/3r5zPrf78eQ31vkwesOkf91f8i2ly2yRb4NWWSLfJPI/7w7ivzm2j52LItskS3ybcgiW2SLfBs6AfnTtX3sWLaXbS/fJPJbi2yR7xP5g0UevCzyPSB/vr/wdQLyn9f2sWPZXra9fK/IdmAPXp+P/hGURR6+jiN/sMiD1xeLfA/Ix3dSN4d8h718HPnLtX3sWLaXbS9b5NuQRbbIFvk29KdFtsigd/eHfIe9fHvI7y3yc+TP1/axY91hL3+6w14+Hr5uDfmTRbbIt4j85v6Qj0fsdxZ58HpjkS2yRb4JWWSLbJFvQ3eI/NEiH0B+e20fO5ZFtsgW+TZ0j8gP94dse9kiS+Sz/Xd4V9L9IT/+YZEtskW+BVnkQ3r4x3m8nq6CDNC/XE9//XYV5KvqXdfM/UfunHkAyF0zDwG5Y+ZBIHfLPAzkTpkHgtwl8+PXYSB3yDwY5O6Yh4PcGfOAkLtiHhJyR8yDQu6GeVjInTAPDLkL5qEhd8A8OOTXMw8P+dXMA0R+LfPj1xP+c8u+6XXMg0R+HfMwkV/F/PdP738eon7/cebHT2+GqY+//ng/W1lZWVlZWVlZWVlZWVlZfUdZkD298VqTQW3y6U/5MHta/FvKnl20qzjmgrnaMSI1WdXPkiVhpJw29axKuLHM9a9boV4gImnMTfFeOUezvi5CBL7kx4QxMplKRzdMP2MbfDdX1a00RIivujO/Nu4JIkJ97RJjeYWF1/pBuAArXNcvX1mqi5IIvBOtpQsV+jOjLiWEclJircGEcErhd65rjeAXdWOJBebU5c+Y1T1ZTr3kM9dtMfvSvPwnHRwzSl3XpRSZsyVWR2mEvhNlnVPhGeMxGK9qZvk2lEZmwnXDrRnn0goZITNx6VZeTDjRjcA5eMDFFpn5LEyTktO5g6VcMsvn8JyqRgsIXM2TGVhZama+C9M0zaM2Mx+DkSWnY8Msi+gyUMWiSHeIUSR5As2c54nquyV12S5ZQXUkQGa+CNN8wflE2w6YS12hK8vzHMpO0jwZYWFVn7MBK+Nk5QJUpJldFraYwd64yGMifHSIys6ICFYyBTb5WgCNOcNW5mWgCrgkR2ba6mHDTGW7Z9DSmpm3ni44VTPFzI6MuHrEOTlYlS2RQZvHTguj5EKP0xWlW4q+KIGnS31pChcCCZ2K44iQzC7xG2ZoUlkgSJ0Ws8N46aiG0UQFeCN/aqdUX1ZHmB0Xq5DMgS+lnu4oDJ1RUzpomE1zSC9JG2PNmZ5b0Obwj9RBy3vOvDNtAhWrngRrJZfFmn526byeLcCc4utrRDR1CXUVwcgy7YtXMLarMchEjxYzuFPqql0GEuicnM+U0J0JSy1maI3IXLEI/ZD9HcCveD8l0MTtdj7AvOSkwDsTvPIInUNDbFvzGVxgJsbJybaL1+CG7PzsADOvmQkyyxhCTUDUzLzaxWMoMTXMKjTr0BOsOIM6zaT8BjPRzJNdDBMKh7riyaDVsDG/wTypmZc181ZOj1GlmR1/S1WMDZBZIsiuV89KHPhqeMiWzpiaF6CcYl3Qz4vZbreL95i1EQwpcmx7I1A9mpxIFlk/Y6441Z8zqC5zMG5Di7p8gYPZY7wK07B0DdUh5jHHqaW6LELmGXQXdycuqV3woLeoidvVZk1NmISoiB+tSsfgNecL5SiEgSkyH5rPfLKB4KmnwZMYts21g+4z5il8FVTTQ2BdYym33Gxc09CAg9+uusEOMcNLWF4GXMcwO4mKZKrkRrVYQpEF53NsYgmEXu7mXrikHON6JOAjFXo559rlb8cwiLBxzRwpSROwQpkkURRz85VtMUPU4zzxwsp8jnA+p0SX9YUsIIXB6TAzDGnw3yvWYKVomJ0x1cyeYFUeRRAxd5o5V7a1TbUEgYblTA+mUH7Om/XGd5gzCDwjzazXJLLmEdEWRfGc2TfV6aWWxoAZaj6MOGrBzfm3mYPSWEmcFjO0KDKnwjxXDRsLVW4mhB7dQSyXf2JTL/6itbzBZvprsRWiWZdqrYSQHk2FwO+zYCjFLEMYWBClmZGBYE0ADGZyMSrWkWlhIQdxAUXAgQx/YE8JPcOFMPFMF1aNA0tPIiodQKCMGnGRqcmfU/Uca4HvqJxQGXxMm09gMdpbwwejoolG+oU9mXt+8xNlSvqjUbOAdsyHu6muthjoZ/hu0JSs/cuae0HbUNSykpmaWwXAhVfvlKysrKysrKysrM6irAi9J7ciTyoyy9Jg5KFwoYrXfuvh05f3Fpx+UUTNIy1V8aheJJor3zzHBNPIwzd9Tz2ORka6xqAIi1aC8mQVTMCuY3+BWmHuWWzwdlpnsVUFpUpcM4L7IFjdu+13A0FEK5tUTOBlpjdoY22I6Q0KEbiFSuBKUa7qmlTrmtuw2xk5TcKdMNxvqT0So6uTDwqMKN15FYn37i1gZ8aYzEcrczKlgbsnxbxUTynHl0we1WgKW1lRd/RK70+JKhNzlyo7JmnqYsZP7gQ9/TLFmpDZxTz0HNPZklkmBwim3xYU/CBm+/8CQWP7zpRUezcXnIS+71U6vyAz6rh7ypCZFL6fUkR7ygybepN+kntAl8SjKOGY8485Tfw6TSqZVQXQpjUznTcFgNlV+Q7N7EeRD60z8lWGQuY4osBbkd0LkaGfSepzstq7B8yyDk+fHugUpREwR+hI+Jw5JDRxuU4dQQcifoAb8djk4BzNzDlXBpt+pm1PJLN0bW6OLaBJXWZigMkTvXzjuKIlFeP9e5o5apgXISj1DLOnXjzEvORMuogp9Yi1MnOKmc6VIQxYjI9lyRGjY26YeawKmH4uJxym8j6zHsoZtAgZhz+yVYZqaPHk9G+BLsQ6y6iPlkzEwX72XX5gbHuM7mQeEm8VhO9NGjmflSEPmek0phNnTauU1vOZt478BC8jAYPmIDNMHHkQJMYvDmEbmEs0dlab9psQw2DYyVSZf5BZPmWcqvC8zxyr9qg4UwijVrZ6j1kn0+gqYmRKSJg3zHSP2ZUJ0/XqIDPMmCWDF/bCyQkKGfEjQnZl+/BRHYDI1PPEHCHy9uBfqqfwRcqeMQcwRWe72YJjAAgEZqEbZpo2vwHzXB4hQUcm9PB8lhlYMAaD+ABzprCpa3KYp2pFOWZA9/pjwek2mdZpx2cxjM6TqTmt3GNe4dik3BUmma3O/VL9QX0Sw4A5JTJ2f485o4eZIzytW+rE6elKCUmcYMN5+1BKz+exCefAXOWJlP4+k1bnRcQt59vtVn0xYILJk49ZpSOBLz/P8XZCaIXMfKbsJJlhhvUBNE/DzMdYwK+ZHU8cZF5QUs7zbXN8e7ImVC5lYHwtWhMa4zY4LPbms/4rgKWerZqZqTMYKlcRKdFnOiPG8XxDprzl6GVqTMd6uhI1CpA536zkQcR+DNNRTqCVFWkx18eYCcM/EcA084skj7TGvs8WrXsLjBkziqfv0M8ocpAZn8lDqAk3vtWnYcHcbf4UI6bGUMOM/hM0OTU1sTYzRPYWc73syhLwky5as+V0KX9+ZKl+orIXf0xeYPt8pgep/wPJT1XAjIk+CQAAAABJRU5ErkJggg==" style="display:block;" />
+        <span id="logoText3" style="color:#4a6aaa; font-size:8px; display:none;">Logo</span>
+      </div>
+      <div class="co-name">ZENITH ROOFING</div>
+      <div class="co-sub">Roof Restoration and Replacements</div>
+    </div>
+    <div class="header-center">
+      <div class="rpt-title">Inspection Photos (Continued)</div>
+    </div>
+    <div class="header-right">
+      <p><strong style="color:#fff;">ABN:</strong> 26 671 651 915</p>
+      <p><strong style="color:#fff;">Email:</strong> info@zenithroofingsydney.com.au</p>
+      <p><strong style="color:#fff;">Phone:</strong> (02) 7256 4796</p>
+    </div>
+  </div>
+  <div class="photos-grid" id="photosGrid2"></div>
+</div>
+
+<script>
+function loadLogo(e) {
+  var f = e.target.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(ev) {
+    var src = ev.target.result;
+    ['logoImg','logoImg2','logoImg3'].forEach(function(id) {
+      var img = document.getElementById(id);
+      img.src = src; img.style.display = 'block';
+    });
+    ['logoText','logoText2','logoText3'].forEach(function(id) {
+      document.getElementById(id).style.display = 'none';
+    });
+  };
+  r.readAsDataURL(f);
+}
+
+function makePhotoBox(num) {
+  var box = document.createElement('div');
+  box.className = 'photo-box';
+  box.innerHTML = '<div class="photo-icon">+</div><span>Photo ' + num + '</span>';
+  box.addEventListener('click', (function(b) {
+    return function() {
+      var inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = 'image/*';
+      inp.onchange = function(ev) {
+        var f = ev.target.files[0]; if (!f) return;
+        var r = new FileReader();
+        r.onload = function(e2) {
+          b.querySelectorAll('div,span').forEach(function(el){ el.style.display='none'; });
+          var im = b.querySelector('img') || document.createElement('img');
+          im.src = e2.target.result;
+          if (!b.querySelector('img')) b.insertBefore(im, b.firstChild);
+          im.style.display = 'block';
+        };
+        r.readAsDataURL(f);
+      };
+      inp.click();
+    };
+  })(box));
+  return box;
+}
+
+var g1 = document.getElementById('photosGrid1');
+for (var i = 1; i <= 6; i++) g1.appendChild(makePhotoBox(i));
+
+var g2 = document.getElementById('photosGrid2');
+for (var j = 7; j <= 10; j++) g2.appendChild(makePhotoBox(j));
+</script>
+</body>
+</html>
