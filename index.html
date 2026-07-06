@@ -271,6 +271,15 @@ for (var i = 1; i <= 6; i++) g1.appendChild(makePhotoBox(i));
 
 var g2 = document.getElementById('photosGrid2');
 for (var j = 7; j <= 10; j++) g2.appendChild(makePhotoBox(j));
+
+// Force all editable fields to accept plain text only (no bold/formatting from pasted content)
+document.querySelectorAll('[contenteditable]').forEach(function(el) {
+  el.addEventListener('paste', function(e) {
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+});
 </script>
 </body>
 </html>
